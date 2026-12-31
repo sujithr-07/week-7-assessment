@@ -7,4 +7,9 @@ numpy>=1.26
 tiktoken
 fastapi 
 uvicorn 
-httpx     
+httpx 
+ragas
+datasets
+langchain-openai
+langchain-google-genai
+langchain-huggingface
