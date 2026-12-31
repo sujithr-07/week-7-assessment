@@ -1,30 +1,3 @@
-#!/usr/bin/env python3
-"""
-================================================================================
- Policy Q&A Assistant - TASK 4: GOLDEN DATASET + RAGAS EVALUATION (quota-aware)
-================================================================================
- FREE-TIER MODEL SPLIT (fits both quotas):
-   - Pipeline answers : Groq openai/gpt-oss-20b   (the system under test, ~24 calls)
-   - RAGAS judge      : Gemini gemini-2.0-flash   (LLM-as-judge, ~120-180 calls)
-   - Embeddings       : local sentence-transformers (no API calls)
- QUOTA STRATEGY:
-   - judge runs on Gemini -> avoids Groq's small daily request cap for gpt-oss
-   - every stage is cached in ./task4_cache, keyed by golden.jsonl content,
-     so re-runs and --stage report spend ZERO API calls
-   - stages: --stage before | after | report | all ; --fresh ignores cache
-================================================================================
- 1. golden.jsonl: 15 questions (8 simple, 4 multi-chunk, 3 unanswerable) with
-    answer (reference), source file(s) and page(s).
- 2. Run pipeline on ALL 15; RAGAS metrics (faithfulness, answer relevancy,
-    context precision, context recall) on the 12 ANSWERABLE questions;
-    unanswerable ones are scored separately as refusal accuracy.
- 3. Classify the 3 worst questions as RETRIEVAL vs GENERATION failures and
-    apply ONE fix: cross-encoder reranking (hybrid top-12 -> top-4);
-    fallback fix (no Task-2 reranker): raise k 4 -> 8.
- 4. Re-run -> before/after table. Target: faithfulness > 0.85.
- 5. Half-page business summary -> summary_task4.md
-================================================================================
-"""
 import argparse
 import hashlib
 import json
