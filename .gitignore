@@ -1,0 +1,101 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+wheels/
+*.egg-info/
+.eggs/
+
+# Virtual Environments
+venv/
+env/
+.venv/
+ENV/
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+credentials.json
+service-account.json
+
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Logs & Temporary Files
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+
+# # RAG - Documents & Datasets
+# data/raw/
+# data/processed/
+# data/uploads/
+# documents/
+# uploads/
+# *.pdf
+# *.docx
+# *.csv
+# *.xlsx
+# *.txt
+
+# Vector Databases
+chroma_db/
+chroma/
+faiss_index/
+vectorstore/
+vector_db/
+.qdrant/
+weaviate_data/
+milvus_data/
+
+# Machine Learning Models
+models/
+checkpoints/
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.gguf
+
+# Hugging Face Cache
+.cache/
+huggingface_cache/
+transformers_cache/
+
+# Python Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Type Checking & Linting
+.mypy_cache/
+.ruff_cache/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS Generated Files
+Thumbs.db
+.DS_Store
